@@ -140,10 +140,15 @@
     return r() < 0.5 ? 'pinyin_panel' : 'pinyin_choice';
   }
 
-  /** Сколько вопросов в тренировке: ровно limit, но не больше, чем слов. */
+  /**
+   * Сколько вопросов в тренировке.
+   * limit = 'all' (или 0, Infinity) — берём ВСЕ слова в словаре.
+   * Иначе — ровно limit, но не больше, чем слов.
+   */
   function sessionSize(cards, limit) {
     const live = (cards || []).filter((c) => c && !c.archived);
     const words = new Set(live.map((c) => c.hanzi)).size;
+    if (limit === 'all' || limit === Infinity || limit === 0) return Math.max(1, words);
     return Math.max(1, Math.min(Number(limit) || 10, words));
   }
 
