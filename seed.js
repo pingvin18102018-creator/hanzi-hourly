@@ -408,5 +408,230 @@ window.SEED_WORDS = [
   "example_zh": "",
   "example_ru": "",
   "note": ""
+ },
+ {
+  "hanzi": "语",
+  "pinyin": "yǔ",
+  "meaning": "язык",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "文",
+  "pinyin": "wén",
+  "meaning": "язык, письменность",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "学习",
+  "pinyin": "xuéxí",
+  "meaning": "учиться",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "说",
+  "pinyin": "shuō",
+  "meaning": "говорить",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "读",
+  "pinyin": "dú",
+  "meaning": "читать (вслух)",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "写",
+  "pinyin": "xiě",
+  "meaning": "писать",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "会",
+  "pinyin": "huì",
+  "meaning": "уметь",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "一点",
+  "pinyin": "yìdiǎn",
+  "meaning": "чуть-чуть",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "汉字",
+  "pinyin": "Hànzì",
+  "meaning": "иероглиф",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "对",
+  "pinyin": "duì",
+  "meaning": "верно",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "谢谢",
+  "pinyin": "xièxie",
+  "meaning": "спасибо",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "不谢",
+  "pinyin": "búxiè",
+  "meaning": "не за что",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "不客气",
+  "pinyin": "bú kèqi",
+  "meaning": "пожалуйста (вежливый ответ)",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "对不起",
+  "pinyin": "duìbuqǐ",
+  "meaning": "извините",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "没关系",
+  "pinyin": "méi guānxi",
+  "meaning": "ничего страшного",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "叫",
+  "pinyin": "jiào",
+  "meaning": "зовут, зваться",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "什么",
+  "pinyin": "shénme",
+  "meaning": "что, какой",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "名字",
+  "pinyin": "míngzi",
+  "meaning": "имя",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "姓",
+  "pinyin": "xìng",
+  "meaning": "носить фамилию, фамилия",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "小姐",
+  "pinyin": "xiǎojiě",
+  "meaning": "мисс, девушка",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "先生",
+  "pinyin": "xiānsheng",
+  "meaning": "мистер, господин",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "贵",
+  "pinyin": "guì",
+  "meaning": "дорогой",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "请问",
+  "pinyin": "qǐngwèn",
+  "meaning": "скажите, пожалуйста",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "认识",
+  "pinyin": "rènshi",
+  "meaning": "знакомиться",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
+ },
+ {
+  "hanzi": "高兴",
+  "pinyin": "gāoxìng",
+  "meaning": "рад",
+  "tone": "",
+  "example_zh": "",
+  "example_ru": "",
+  "note": ""
  }
 ];
