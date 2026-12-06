@@ -1,7 +1,7 @@
 /* Офлайн-режим и уведомления.
  * Кэшируем сам сайт, чтобы приложение открывалось без интернета.
  */
-const VERSION = 'hz-hourly-v11';
+const VERSION = 'hz-hourly-v12';
 const ASSETS = [
   './',
   'index.html',
