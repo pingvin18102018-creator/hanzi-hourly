@@ -1317,7 +1317,7 @@
       await scheduleNext(Date.now() + settings.intervalMin * 60 * 1000);
       toast('Напоминание перенесено');
     });
-    on('#setSize', 'change', (e) => saveSetting('sessionSize', Number(e.target.value)));
+    on('#setSize', 'change', (e) => saveSetting('sessionSize', e.target.value === 'all' ? 'all' : Number(e.target.value)));
     on('#importFile', 'change', (e) => {
       const f = e.target.files && e.target.files[0];
       if (f) importJsonFile(f);
