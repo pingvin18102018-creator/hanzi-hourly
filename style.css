@@ -398,3 +398,11 @@ textarea { min-height: 180px; resize: vertical; }
   .choice-btn.choice-ok { background: #1f2a22; color: #cfe8d5; }
   .choice-btn.choice-bad { background: #2c1f1d; }
 }
+/* варианты-иероглифы: крупно, в 2 колонки */
+.choice-btn.choice-hanzi {
+  font-size: 2.4rem;
+  font-family: "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  min-height: 74px;
+  line-height: 1.1;
+}
+.choice-list.hanzi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: center; }
