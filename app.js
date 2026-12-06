@@ -10,6 +10,7 @@
   const DEFAULT_SETTINGS = {
     intervalMin: 60,      // перерыв между напоминаниями
     pinyinMode: 'both',   // both | panel | choice — как проверять пиньинь
+    trainingMode: 'mix',  // какой вид вопросов задавать
     sessionSize: 15,      // карточек (вопросов) за тренировку
     nextAt: 0,            // когда напомнить в следующий раз
     installedAt: 0,
@@ -413,7 +414,7 @@
 
   /** Задание на текущий вопрос. */
   function buildQuestion(card, prevType) {
-    let type = SRS.pickQuestionType(card, Math.random, prevType);
+    let type = SRS.pickQuestionType(card, Math.random, prevType, SRS.typesForMode(settings.trainingMode));
     // если выбран тип «по иероглифу → пиньинь», заменяем его на выбранный режим
     if (type === 'hanzi_to_pinyin') type = SRS.pinyinTypeFor(settings.pinyinMode, Math.random);
     const q = SRS.questionFor(card, type);
@@ -470,7 +471,7 @@
 
     // для вопроса на пиньинь: поле ввода (+ панель тонов) или 4 варианта — вместо холста
     const isPinyin = q.kind === 'pinyin' || q.kind === 'pinyin_panel';
-    const isChoice = q.kind === 'pinyin_choice';
+    const isChoice = q.kind === 'pinyin_choice' || q.kind === 'hanzi_choice';
     const box = $('#pinyinBox');
     const input = $('#pinyinInput');
     const area = document.querySelector('.write-area');
@@ -594,18 +595,37 @@
 
   /* ================= выбор из 4 вариантов ================= */
 
+  /** Варианты-иероглифы: правильный + три похожих слова из словаря. */
+  function hanziOptions(card) {
+    const pool = cards.filter((c) => c && !c.archived && c.hanzi !== card.hanzi);
+    // сначала самые похожие по длине, затем остальные
+    const scored = SRS.shuffle(pool).sort((a, b) => {
+      const la = Math.abs(a.hanzi.length - card.hanzi.length);
+      const lb = Math.abs(b.hanzi.length - card.hanzi.length);
+      return la - lb;
+    }).slice(0, 6);
+    const right = card.hanzi;
+    const options = [right];
+    scored.forEach((c) => { if (options.length < 4 && !options.includes(c.hanzi)) options.push(c.hanzi); });
+    // если слов маловато — добиваем любыми
+    cards.forEach((c) => { if (options.length < 4 && !options.includes(c.hanzi)) options.push(c.hanzi); });
+    return { right, options: SRS.shuffle(options) };
+  }
+
   function buildChoices() {
     const list = $('#choiceList');
     const q = currentQuestion;
     const card = q && cardById(q.id);
     if (!list || !card) return;
-    const built = PinyinCheck.toneOptions(card.pinyin);
+    // «какой иероглиф правильный» — варианты-иероглифы, иначе — варианты пиньиня
+    const built = q.kind === 'hanzi_choice' ? hanziOptions(card) : PinyinCheck.toneOptions(card.pinyin);
     choiceOptions = { right: built.right, options: built.options };
     list.innerHTML = '';
+    list.classList.toggle('hanzi-grid', q.kind === 'hanzi_choice');
     built.options.forEach((option) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'choice-btn';
+      btn.className = q.kind === 'hanzi_choice' ? 'choice-btn choice-hanzi' : 'choice-btn';
       btn.dataset.value = option;
       btn.textContent = option;
       list.appendChild(btn);
@@ -959,6 +979,7 @@
     $('#setInterval').value = String(settings.intervalMin);
     $('#setSize').value = String(settings.sessionSize);
     if ($('#setPinyinMode')) $('#setPinyinMode').value = settings.pinyinMode || 'both';
+    if ($('#setTrainingMode')) $('#setTrainingMode').value = settings.trainingMode || 'mix';
     renderScheduleState();
   }
 
@@ -1256,6 +1277,7 @@
     });
 
     on('#setPinyinMode', 'change', (e) => saveSetting('pinyinMode', e.target.value));
+    on('#setTrainingMode', 'change', (e) => saveSetting('trainingMode', e.target.value));
 
     // письмо от руки: холст подключается один раз, дальше — кнопки
     initPad();
