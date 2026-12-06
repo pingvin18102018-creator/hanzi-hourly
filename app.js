@@ -595,21 +595,38 @@
 
   /* ================= выбор из 4 вариантов ================= */
 
-  /** Варианты-иероглифы: правильный + три похожих слова из словаря. */
-  function hanziOptions(card) {
-    const pool = cards.filter((c) => c && !c.archived && c.hanzi !== card.hanzi);
-    // сначала самые похожие по длине, затем остальные
-    const scored = SRS.shuffle(pool).sort((a, b) => {
-      const la = Math.abs(a.hanzi.length - card.hanzi.length);
-      const lb = Math.abs(b.hanzi.length - card.hanzi.length);
-      return la - lb;
-    }).slice(0, 6);
-    const right = card.hanzi;
-    const options = [right];
-    scored.forEach((c) => { if (options.length < 4 && !options.includes(c.hanzi)) options.push(c.hanzi); });
-    // если слов маловато — добиваем любыми
-    cards.forEach((c) => { if (options.length < 4 && !options.includes(c.hanzi)) options.push(c.hanzi); });
+  /**
+   * Варианты из РАЗНЫХ слов:
+   *  - иероглифы: 你 / 好 / 我 / 吗
+   *  - или пиньини разных слов: nǐ / hǎo / wǒ / ma
+   */
+  function wordOptions(card, useHanzi) {
+    const pool = cards.filter((c) => {
+      if (!c || c.archived || c.hanzi === card.hanzi) return false;
+      if (!useHanzi && !c.pinyin) return false;
+      return true;
+    });
+    const value = (c) => (useHanzi ? c.hanzi : c.pinyin);
+    // перемешиваем и берём три других слова (значения не повторяются)
+    const picked = [];
+    SRS.shuffle(pool).forEach((c) => {
+      if (picked.length >= 3) return;
+      const v = value(c);
+      if (picked.some((p) => value(p) === v)) return;
+      picked.push(c);
+    });
+    const right = value(card);
+    const options = [right, ...picked.map(value)];
     return { right, options: SRS.shuffle(options) };
+  }
+
+  /** Совсем похожие варианты (один слог, другие тоны) — только для «только выбор тона». */
+  function sameLettersOptions(card) {
+    const built = PinyinCheck.toneOptions(card.pinyin);
+    // оставляем варианты с теми же буквами (только тон другой), добиваем до 4
+    const same = built.options.filter((o) => PinyinCheck.stripTones(o) === PinyinCheck.stripTones(card.pinyin));
+    const list = [card.pinyin, ...same.filter((o) => o !== card.pinyin)];
+    return { right: card.pinyin, options: SRS.shuffle(list.slice(0, 4)) };
   }
 
   function buildChoices() {
@@ -617,8 +634,18 @@
     const q = currentQuestion;
     const card = q && cardById(q.id);
     if (!list || !card) return;
-    // «какой иероглиф правильный» — варианты-иероглифы, иначе — варианты пиньиня
-    const built = q.kind === 'hanzi_choice' ? hanziOptions(card) : PinyinCheck.toneOptions(card.pinyin);
+
+    let built;
+    if (q.kind === 'hanzi_choice') {
+      // показываем пиньинь или перевод → выбираем ИЕРОГЛИФЫ разных слов
+      built = wordOptions(card, true);
+    } else if (q.type === 'pinyin_choice' || q.type === 'hanzi_choice_pinyin' || settings.pinyinMode === 'choice') {
+      // «выбери пиньинь»: варианты — пиньини РАЗНЫХ слов
+      built = wordOptions(card, false);
+    } else {
+      // строгий режим «только тон» — варианты одного слова с разными тонами
+      built = sameLettersOptions(card);
+    }
     choiceOptions = { right: built.right, options: built.options };
     list.innerHTML = '';
     list.classList.toggle('hanzi-grid', q.kind === 'hanzi_choice');
